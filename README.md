@@ -5,17 +5,18 @@ Personal portfolio of **Awet Gebrehiwot** — Senior Machine Learning & Computer
 Live: https://gebawe.github.io
 
 ## About this site
-A single self-contained `index.html` (HTML + CSS + JS inline) with a "sensor visualizer" visual language: an animated LiDAR/BEV sweep hero, monospace telemetry labels, bounding-box framing on imagery, and segmentation-style color tags. No build step — GitHub Pages serves it directly.
+A static portfolio with an animated LiDAR/BEV sweep, bounding-box framing on imagery, and segmentation-style color tags. GitHub Pages serves it directly without a build step.
 
 Sections: About · Experience · Publications (IROS 2023, IEEE RA-L 2022, ECCV 2020) · Work · Skills · Education · Contact.
 
 ## Editing
-- Everything lives in `index.html`. Styles are in the `<style>` block (CSS variables at the top control the palette); behavior is in the `<script>` at the bottom.
+- Edit content in `index.html`, styles in `stylesheets/site.css`, and behavior in `javascripts/site.js`.
 - Portfolio demos are `images/*.mp4`/`*.jpeg`, loaded on click to keep the page light. Add a card by copying an `article.card` block and setting `data-video` / `data-img` and `data-cat` (`dl`, `cv`, `rob`).
 
-## Before going live
-- **Contact form:** submissions are configured through Formspree at `https://formspree.io/f/xgobbyrb`.
-- **Google Scholar:** profile links are included in the nav, publications section, and contact panel.
+## Contact form
 
-## Cleanup (optional)
-The old template assets are no longer referenced and can be deleted: `stylesheets/all.css`, `javascripts/all.js`, and the `fonts/` directory. Fonts now load from Google Fonts; icons from Font Awesome.
+The public contact options are the Formspree form and LinkedIn. Formspree manages the recipient inbox and spam filtering. If the form host changes, update the form action, the `form-action` directive in `index.html`, and the privacy notice together.
+
+## Fonts
+
+The site hosts IBM Plex and Space Grotesk under `fonts/portfolio/` with their SIL Open Font Licenses. Icons use the existing Font Awesome 4.5.0 font by Dave Gandy, licensed under SIL OFL 1.1.
