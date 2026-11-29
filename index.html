@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action https://formspree.io">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awet Gebrehiwot — ML & Computer Vision Engineer · Autonomous Driving Perception</title>
 <meta name="author" content="Awet Gebrehiwot">
@@ -16,253 +18,7 @@
 <link rel="canonical" href="https://gebawe.github.io">
 <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
 <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0A0E14; --bg-2:#0c121b; --panel:#121a26; --panel-2:#16202e;
-  --line:#1e2a3a; --line-2:#26354a;
-  --ink:#E6EDF5; --muted:#8a9bb0; --faint:#5d6f86;
-  --cyan:#3DD4C8; --cyan-dim:#2aa79d;
-  /* segmentation-class hues — used only as data/tag accents */
-  --seg-magenta:#C961DE; --seg-lime:#9BE564; --seg-amber:#FFC857; --seg-blue:#5AA9FF;
-  --maxw:1140px;
-  --ease:cubic-bezier(.22,.61,.36,1);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:16px; line-height:1.65;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block}
-h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.08;margin:0}
-.mono{font-family:"IBM Plex Mono",monospace}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-::selection{background:var(--cyan);color:#04221f}
-
-/* focus visibility */
-a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
-
-/* ---------- eyebrow / labels ---------- */
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:10px;
-}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block}
-
-/* ---------- nav ---------- */
-header.nav{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  background:rgba(10,14,20,.72);backdrop-filter:blur(10px);
-  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
-}
-header.nav.scrolled{border-bottom-color:var(--line);background:rgba(10,14,20,.9)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
-.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
-.nav-links a{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);transition:color .2s;position:relative;padding:4px 0}
-.nav-links a:hover{color:var(--ink)}
-.nav-links a.active{color:var(--cyan)}
-.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--cyan)}
-.nav-social{display:flex;gap:16px}
-.nav-social a{color:var(--muted);font-size:13px}
-.nav-social a:hover{color:var(--cyan)}
-.nav-toggle{display:none;background:none;border:1px solid var(--line-2);color:var(--ink);width:40px;height:36px;border-radius:6px;cursor:pointer;font-size:15px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-#lidar{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero-veil{position:absolute;inset:0;z-index:1;
-  background:radial-gradient(120% 90% at 70% 50%,rgba(10,14,20,0) 0%,rgba(10,14,20,.55) 55%,rgba(10,14,20,.94) 100%);}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,7vw,78px);letter-spacing:-.02em;margin:18px 0 14px}
-.hero h1 .ln{display:block}
-.hero-role{font-family:"IBM Plex Mono",monospace;font-size:clamp(14px,1.7vw,18px);color:var(--muted);max-width:34ch}
-.hero-role b{color:var(--ink);font-weight:500}
-.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;padding:13px 22px;border-radius:7px;cursor:pointer;transition:.2s var(--ease);display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-2)}
-.btn-primary{background:var(--cyan);color:#04221f;border-color:var(--cyan);font-weight:500}
-.btn-primary:hover{background:#54e8dc;transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
-
-/* HUD telemetry panel */
-.hud{border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,26,38,.85),rgba(12,18,27,.7));
-  border-radius:12px;padding:6px;backdrop-filter:blur(4px)}
-.hud-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
-.hud-head span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
-.hud-live{display:flex;align-items:center;gap:7px;color:var(--cyan)!important}
-.hud-live i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block;animation:blink 1.6s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.hud-rows{display:grid;grid-template-columns:1fr 1fr}
-.hud-cell{padding:16px 14px;border-bottom:1px solid var(--line)}
-.hud-cell:nth-child(odd){border-right:1px solid var(--line)}
-.hud-cell:nth-last-child(-n+2){border-bottom:none}
-.hud-num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;color:var(--ink);line-height:1}
-.hud-num em{font-style:normal;color:var(--cyan)}
-.hud-lab{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:7px;letter-spacing:.04em}
-.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-align:center}
-.scrollcue i{display:block;margin:8px auto 0;width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:cue 2s infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* ---------- section scaffold ---------- */
-section{padding:110px 0;position:relative;scroll-margin-top:72px}
-.section-head{margin-bottom:54px;max-width:680px}
-.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em;margin:16px 0 0}
-.section-head p{color:var(--muted);margin:14px 0 0}
-.divider{height:1px;background:var(--line);max-width:var(--maxw);margin:0 auto}
-
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
-.frame{position:relative;border-radius:6px;overflow:hidden}
-.frame img{width:100%;filter:grayscale(.15) contrast(1.03)}
-.frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;z-index:2;pointer-events:none}
-.frame::before{top:10px;left:10px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
-.frame::after{bottom:10px;right:10px;border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan)}
-.frame .tag{position:absolute;top:12px;right:12px;z-index:3;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--cyan);background:rgba(10,14,20,.7);border:1px solid var(--cyan-dim);padding:3px 7px;border-radius:4px}
-.about-grid p{color:#c4d0de;margin:0 0 18px}
-.about-grid p:first-of-type{margin-top:0}
-.about-now{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
-.about-now b{color:var(--cyan);font-weight:500}
-
-/* ---------- experience pipeline ---------- */
-.pipeline{position:relative;margin-left:8px}
-.pipeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--line) 18%,var(--line))}
-.node{position:relative;padding:0 0 46px 44px}
-.node:last-child{padding-bottom:0}
-.node::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 0 4px rgba(61,212,200,.08)}
-.node .when{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--cyan);letter-spacing:.05em}
-.node h3{font-size:20px;margin:8px 0 3px}
-.node .org{color:var(--muted);font-size:14px;margin-bottom:14px}
-.node ul{margin:0;padding-left:18px;color:#c4d0de}
-.node li{margin:7px 0}
-.node li b{color:var(--ink);font-weight:600}
-.metric{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--seg-lime);border:1px solid #38502a;background:#16210f;padding:1px 7px;border-radius:4px;margin-right:4px}
-
-/* ---------- publications ---------- */
-.pubs{display:grid;gap:14px;max-width:880px}
-.pub{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
-  border:1px solid var(--line);border-radius:10px;padding:22px 24px;background:var(--panel);transition:.25s var(--ease)}
-.pub:hover{border-color:var(--cyan-dim);transform:translateY(-2px);background:var(--panel-2)}
-.venue{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;padding:6px 12px;border-radius:6px;white-space:nowrap;letter-spacing:.04em}
-.v-iros{color:var(--seg-blue);background:rgba(90,169,255,.1);border:1px solid rgba(90,169,255,.3)}
-.v-ral{color:var(--seg-magenta);background:rgba(201,97,222,.1);border:1px solid rgba(201,97,222,.3)}
-.v-eccv{color:var(--seg-amber);background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.3)}
-.pub h3{font-size:17px;font-family:"IBM Plex Sans",sans-serif;font-weight:600;line-height:1.4}
-.pub .yr{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);margin-top:4px}
-.pub .ext{font-size:12px;color:var(--cyan);margin-left:7px}
-
-/* ---------- portfolio ---------- */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
-.filter{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;color:var(--muted);
-  border:1px solid var(--line);background:transparent;padding:8px 16px;border-radius:20px;cursor:pointer;transition:.2s}
-.filter:hover{color:var(--ink);border-color:var(--line-2)}
-.filter.active{color:#04221f;background:var(--cyan);border-color:var(--cyan);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);transition:.3s var(--ease)}
-.card:hover{border-color:var(--cyan-dim);transform:translateY(-3px)}
-.media{position:relative;aspect-ratio:16/10;background:
-  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,
-  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 100%,
-  var(--bg-2);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
-.media img,.media video{width:100%;height:100%;object-fit:cover}
-.media .corner{position:absolute;width:20px;height:20px;z-index:2;pointer-events:none;opacity:.85}
-.media .c-tl{top:12px;left:12px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
-.media .c-br{bottom:12px;right:12px;border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan)}
-.playbtn{position:relative;z-index:3;width:58px;height:58px;border-radius:50%;border:1px solid var(--cyan);
-  background:rgba(10,14,20,.55);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:18px;transition:.25s}
-.media:hover .playbtn{background:var(--cyan);color:#04221f;transform:scale(1.06)}
-.media .det{position:absolute;left:12px;bottom:12px;z-index:3;font-family:"IBM Plex Mono",monospace;font-size:10px;
-  color:var(--cyan);background:rgba(10,14,20,.7);border:1px solid var(--cyan-dim);padding:2px 7px;border-radius:4px;letter-spacing:.06em}
-.card-body{padding:20px 22px 24px}
-.card-body h3{font-size:17px;line-height:1.25}
-.card-body p{color:var(--muted);font-size:14px;margin:10px 0 0}
-.card-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.card-link{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--cyan);border:1px solid var(--line-2);
-  background:var(--bg-2);padding:6px 10px;border-radius:6px;display:inline-flex;align-items:center;gap:7px;transition:.2s}
-.card-link:hover{border-color:var(--cyan);background:rgba(61,212,200,.08)}
-
-/* ---------- skills ---------- */
-.skill-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.skill-card{border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--panel)}
-.skill-card .ttl{display:flex;align-items:center;gap:11px;margin-bottom:16px}
-.skill-card .swatch{width:11px;height:11px;border-radius:3px}
-.skill-card h3{font-size:13px;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#cdd8e5;border:1px solid var(--line-2);background:var(--bg-2);padding:6px 12px;border-radius:6px}
-.skill-card.wide{grid-column:1/-1}
-
-/* ---------- awards ---------- */
-.awards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-.award{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--panel)}
-.award i{color:var(--seg-amber);font-size:20px;margin-top:2px}
-.award b{display:block;margin-bottom:2px}
-.award span{color:var(--muted);font-size:13.5px}
-
-/* ---------- education ---------- */
-.education-list{display:grid;gap:18px;max-width:980px}
-.edu{display:grid;grid-template-columns:180px 1fr;gap:24px;border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--panel)}
-.edu-when{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--cyan);letter-spacing:.05em}
-.edu h3{font-size:20px;margin-bottom:7px}
-.edu .school{color:var(--muted);font-size:14px;margin-bottom:14px}
-.edu p{color:#c4d0de;margin:0 0 10px}
-.edu-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-
-/* ---------- contact ---------- */
-.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
-.comms{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.comms-head{padding:12px 18px;border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-.comms-row{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.comms-row:last-child{border-bottom:none}
-.comms-row i{color:var(--cyan);width:18px;text-align:center}
-.comms-row .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
-.comms-row .vv{font-size:14.5px}
-.comms-row a:hover{color:var(--cyan)}
-form .fld{margin-bottom:14px}
-form label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-form input,form textarea{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;color:var(--ink);
-  font-family:"IBM Plex Sans",sans-serif;font-size:15px;padding:12px 14px;transition:border-color .2s}
-form input:focus,form textarea:focus{outline:none;border-color:var(--cyan)}
-form textarea{resize:vertical;min-height:120px}
-
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
-.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:"IBM Plex Mono",monospace;font-size:12px}
-.foot-inner a{color:var(--muted)}
-.foot-inner a:hover{color:var(--cyan)}
-
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* ---------- responsive ---------- */
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .about-grid{grid-template-columns:1fr;gap:30px}
-  .about-grid .frame{max-width:280px}
-  .contact-grid{grid-template-columns:1fr;gap:30px}
-  .edu{grid-template-columns:1fr;gap:12px}
-  .grid,.skill-cols,.awards{grid-template-columns:1fr}
-  .nav-links,.nav-social{display:none}
-  .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
-    background:var(--bg-2);border-bottom:1px solid var(--line);padding:8px 0}
-  .nav-links.open a{padding:14px 24px;width:100%;border-bottom:1px solid var(--line)}
-  .nav-toggle{display:block}
-  section{padding:80px 0}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .hud-live i,.scrollcue i{animation:none}
-}
-</style>
+<link rel="stylesheet" href="stylesheets/site.css">
 </head>
 <body>
 
@@ -281,9 +37,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
       </ul>
     </nav>
     <div class="nav-social">
-      <a href="https://github.com/gebawe" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i>GH</a>
-      <a href="https://www.linkedin.com/in/awet-haileslassie-gebrehiwot-1a2b3c/?" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i>IN</a>
-      <a href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa fa-graduation-cap"></i>GS</a>
+      <a href="https://github.com/gebawe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i>GH</a>
+      <a href="https://www.linkedin.com/in/awet-haileslassie-gebrehiwot-1a2b3c/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i>IN</a>
+      <a href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i>GS</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">≡</button>
   </div>
@@ -300,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <h1><span class="ln">Awet</span><span class="ln">Gebrehiwot</span></h1>
         <p class="hero-role">Senior <b>Machine Learning</b> &amp; <b>Computer Vision</b> engineer. I build perception systems that turn camera and LiDAR into decisions a vehicle can act on — and ship them to the edge.</p>
         <div class="hero-cta">
-          <a href="#work" class="btn btn-primary"><i class="fa fa-play"></i> See the work</a>
+          <a href="#work" class="btn btn-primary"><i class="fa fa-play" aria-hidden="true"></i> See the work</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
@@ -308,8 +64,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="hud-head"><span>perception_stack.status</span><span class="hud-live"><i></i>LIVE</span></div>
         <div class="hud-rows">
           <div class="hud-cell"><div class="hud-num">6<em>+</em></div><div class="hud-lab">years in production CV</div></div>
-          <div class="hud-cell"><div class="hud-num"><em>+</em>48<span style="font-size:15px"> mAP</span></div><div class="hud-lab">sim-to-real gain</div></div>
-          <div class="hud-cell"><div class="hud-num"><em>−</em>95<span style="font-size:15px">%</span></div><div class="hud-lab">false positives</div></div>
+          <div class="hud-cell"><div class="hud-num"><em>+</em>48<span> mAP</span></div><div class="hud-lab">sim-to-real gain</div></div>
+          <div class="hud-cell"><div class="hud-num"><em>−</em>95<span>%</span></div><div class="hud-lab">false positives</div></div>
           <div class="hud-cell"><div class="hud-num">3</div><div class="hud-lab">IROS · RA-L · ECCV</div></div>
         </div>
       </div>
@@ -368,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
           <li>Led multimodal LiDAR&ndash;camera research: 3D detection, occupancy grids, semantic segmentation, 3D MOT, and motion forecasting in BEV.</li>
           <li>Introduced <b>T-UDA</b>, a temporal unsupervised domain-adaptation framework for sequential point clouds (IROS 2023).</li>
           <li>Proposed <b>Teachers in Concordance</b>, pseudo-labeling for large-scale 3D sequential data (IEEE RA-L 2022).</li>
-          <li>Built distributed training on SLURM/HPC clusters; collaborated directly with <a href="https://www.valeo.com/en/valeo-ai/" target="_blank" rel="noopener" style="color:var(--cyan)">Valeo.ai</a>.</li>
+          <li>Built distributed training on SLURM/HPC clusters; collaborated directly with <a href="https://www.valeo.com/en/valeo-ai/" target="_blank" rel="noopener noreferrer">Valeo.ai</a>.</li>
         </ul>
       </div>
       <div class="node">
@@ -390,20 +146,20 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
     <div class="section-head">
       <span class="eyebrow">03 — Publications</span>
       <h2>Peer-reviewed research</h2>
-      <p><a class="card-link" href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa fa-graduation-cap"></i>Google Scholar</a></p>
+      <p><a class="card-link" href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><i class="fa fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></p>
     </div>
     <div class="pubs">
-      <a class="pub" href="https://doi.org/10.1109/IROS55552.2023.10341446" target="_blank" rel="noopener" aria-label="Read T-UDA: Temporal Unsupervised Domain Adaptation in Sequential Point Clouds">
+      <a class="pub" href="https://doi.org/10.1109/IROS55552.2023.10341446" target="_blank" rel="noopener noreferrer" aria-label="Read T-UDA: Temporal Unsupervised Domain Adaptation in Sequential Point Clouds">
         <span class="venue v-iros">IROS</span>
         <div><h3>T-UDA: Temporal Unsupervised Domain Adaptation in Sequential Point Clouds <i class="fa fa-external-link ext" aria-hidden="true"></i></h3>
         <div class="yr">IEEE/RSJ IROS · 2023</div></div>
       </a>
-      <a class="pub" href="https://doi.org/10.1109/LRA.2022.3226029" target="_blank" rel="noopener" aria-label="Read Teachers in Concordance for Pseudo-Labeling of 3D Sequential Data">
+      <a class="pub" href="https://doi.org/10.1109/LRA.2022.3226029" target="_blank" rel="noopener noreferrer" aria-label="Read Teachers in Concordance for Pseudo-Labeling of 3D Sequential Data">
         <span class="venue v-ral">RA-L</span>
         <div><h3>Teachers in Concordance for Pseudo-Labeling of 3D Sequential Data <i class="fa fa-external-link ext" aria-hidden="true"></i></h3>
         <div class="yr">IEEE Robotics and Automation Letters · 2022</div></div>
       </a>
-      <a class="pub" href="https://doi.org/10.1007/978-3-030-68238-5_39" target="_blank" rel="noopener" aria-label="Read The Eighth Visual Object Tracking VOT2020 Challenge Results">
+      <a class="pub" href="https://doi.org/10.1007/978-3-030-68238-5_39" target="_blank" rel="noopener noreferrer" aria-label="Read The Eighth Visual Object Tracking VOT2020 Challenge Results">
         <span class="venue v-eccv">ECCV</span>
         <div><h3>The Eighth Visual Object Tracking VOT2020 Challenge Results <i class="fa fa-external-link ext" aria-hidden="true"></i></h3>
         <div class="yr">ECCV Workshops · 2020</div></div>
@@ -433,14 +189,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/3D_Sematic_Segmenation_results.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">SEG · 20 CLS</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>3D Semantic Segmentation — LiDAR</h3>
           <p>Spatio-temporal fusion of sequential LiDAR; ~20 classes. State-of-the-art with only 20% of manual labels via semi-supervised learning.</p>
           <div class="card-links">
-            <a class="card-link" href="https://github.com/ctu-vras/T-Concord3D" target="_blank" rel="noopener"><i class="fab fa-github"></i>T-Concord3D</a>
-            <a class="card-link" href="https://github.com/ctu-vras/T-UDA" target="_blank" rel="noopener"><i class="fab fa-github"></i>T-UDA code</a>
-            <a class="card-link" href="https://arxiv.org/abs/2207.06079" target="_blank" rel="noopener"><i class="fa fa-file-alt"></i>Related paper</a>
+            <a class="card-link" href="https://github.com/ctu-vras/T-Concord3D" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>T-Concord3D</a>
+            <a class="card-link" href="https://github.com/ctu-vras/T-UDA" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>T-UDA code</a>
+            <a class="card-link" href="https://arxiv.org/abs/2207.06079" target="_blank" rel="noopener noreferrer"><i class="fa fa-file-text" aria-hidden="true"></i>Related paper</a>
           </div></div>
       </article>
 
@@ -448,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/273c1883-673a-36bf-b124-88311b1a80be_lidar_roi_nonground.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">3D MOT · v(t)</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Real-time Multi-agent 3D Tracking</h3>
           <p>3D multi-object tracking, per-object velocity estimation, and on-map localization for urban driving scenes.</p></div>
@@ -458,13 +214,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/aeb73d7a-8257-3225-972e-99307b3a5cb0_lidar_roi_nonground.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">DET 3D · EGO+</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>3D Object Detection — ego moving</h3>
           <p>Multi-frame LiDAR detection. Moving objects show as motion-blurred points; static ones form denser clusters.</p>
           <div class="card-links">
-            <a class="card-link" href="https://github.com/gebawe/ST_PointRCNN" target="_blank" rel="noopener"><i class="fab fa-github"></i>ST PointRCNN</a>
-            <a class="card-link" href="https://github.com/gebawe/3D-Object-Detection-VIZ" target="_blank" rel="noopener"><i class="fab fa-github"></i>3D viz</a>
+            <a class="card-link" href="https://github.com/gebawe/ST_PointRCNN" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>ST PointRCNN</a>
+            <a class="card-link" href="https://github.com/gebawe/3D-Object-Detection-VIZ" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>3D viz</a>
           </div></div>
       </article>
 
@@ -472,13 +228,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/b1ca08f1-24b0-3c39-ba4e-d5a92868462c_lidar_roi_nonground.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">DET 3D · EGO0</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>3D Object Detection — ego stationary</h3>
           <p>The same detector with a stationary ego-vehicle, showing how the representation separates moving and static agents.</p>
           <div class="card-links">
-            <a class="card-link" href="https://github.com/gebawe/ST_PointRCNN" target="_blank" rel="noopener"><i class="fab fa-github"></i>ST PointRCNN</a>
-            <a class="card-link" href="https://github.com/gebawe/3D-Object-Detection-VIZ" target="_blank" rel="noopener"><i class="fab fa-github"></i>3D viz</a>
+            <a class="card-link" href="https://github.com/gebawe/ST_PointRCNN" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>ST PointRCNN</a>
+            <a class="card-link" href="https://github.com/gebawe/3D-Object-Detection-VIZ" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>3D viz</a>
           </div></div>
       </article>
 
@@ -490,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="card-body"><h3>3D Shape from a Single RGB Image</h3>
           <p>A VAE maps image + silhouette to a latent code to recover 3D structure. Evaluated on ShapeNet chairs, beating prior state of the art.</p>
           <div class="card-links">
-            <a class="card-link" href="https://github.com/gebawe/3D-Shape-Prediction-from-a-Single-RGB-image-with-Deep-Learning" target="_blank" rel="noopener"><i class="fab fa-github"></i>3D shape code</a>
+            <a class="card-link" href="https://github.com/gebawe/3D-Shape-Prediction-from-a-Single-RGB-image-with-Deep-Learning" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i>3D shape code</a>
           </div></div>
       </article>
 
@@ -498,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/Robot_soccer_competition.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">AUTONOMY · 1ST</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Autonomous Humanoid Robot</h3>
           <p>Vision, self-localization, and short-term motion planning — soccer on its own. 1st place, National Robo-Soccer Challenge (Ethiopia).</p></div>
@@ -508,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/CBWH_update_tracking.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">TRACK · NOISY</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Motorbike Tracking</h3>
           <p>Robust target tracking in low-quality, noisy video.</p></div>
@@ -518,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/CBWH_traking.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">CBWH MEAN-SHIFT</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Glove Tracking — corrected-background mean-shift</h3>
           <p>Stays robust against appearance similarity in ambiguous scenes.</p></div>
@@ -528,27 +284,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/CBWH_powl_traking.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">MEAN-SHIFT</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Mean-Shift Tracking</h3>
           <p>A classic mean-shift tracker built during my master&rsquo;s studies.</p></div>
-      </article>
-
-      <article class="card" data-cat="cv">
-        <div class="media" data-video="images/stolen.mp4">
-          <span class="corner c-tl"></span><span class="corner c-br"></span>
-          <span class="det">EVENT · OBJ</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
-        </div>
-        <div class="card-body"><h3>Stolen / Abandoned Object Identifier</h3>
-          <p>Detects both stolen and abandoned objects from a scene.</p></div>
       </article>
 
       <article class="card" data-cat="rob">
         <div class="media" data-video="images/Dron_flight_test.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">UAV · FLIGHT</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>Multi-copter UAV</h3>
           <p>Lab flight test of a custom-built drone developed for aerial navigation.</p></div>
@@ -558,7 +304,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         <div class="media" data-video="images/Dear_Marcos_2-axis_cnc_machine.mp4">
           <span class="corner c-tl"></span><span class="corner c-br"></span>
           <span class="det">CNC · 2-AXIS</span>
-          <div class="playbtn"><i class="fa fa-play"></i></div>
+          <div class="playbtn"><i class="fa fa-play" aria-hidden="true"></i></div>
         </div>
         <div class="card-body"><h3>2-Axis CNC Machine</h3>
           <p>Plots circuit diagrams, drawings, and text — a hardware build from the ground up.</p></div>
@@ -579,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
     </div>
     <div class="skill-cols">
       <div class="skill-card">
-        <div class="ttl"><span class="swatch" style="background:var(--cyan)"></span><h3>Camera &amp; Computer Vision</h3></div>
+        <div class="ttl"><span class="swatch swatch-cyan"></span><h3>Camera &amp; Computer Vision</h3></div>
         <div class="chips">
           <span class="chip">Object Detection</span><span class="chip">Distance Estimation</span><span class="chip">Semantic Segmentation</span>
           <span class="chip">Multi-Task Learning</span><span class="chip">Lane Detection</span><span class="chip">Camera Calibration</span>
@@ -587,28 +333,28 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
         </div>
       </div>
       <div class="skill-card">
-        <div class="ttl"><span class="swatch" style="background:var(--seg-blue)"></span><h3>Fusion &amp; BEV</h3></div>
+        <div class="ttl"><span class="swatch swatch-blue"></span><h3>Fusion &amp; BEV</h3></div>
         <div class="chips">
           <span class="chip">LiDAR–Camera Fusion</span><span class="chip">BEV Representations</span><span class="chip">Occupancy Grids</span>
           <span class="chip">3D Detection</span><span class="chip">3D Tracking</span><span class="chip">Motion Forecasting</span><span class="chip">Multi-Sensor Alignment</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="ttl"><span class="swatch" style="background:var(--seg-magenta)"></span><h3>Deep Learning</h3></div>
+        <div class="ttl"><span class="swatch swatch-magenta"></span><h3>Deep Learning</h3></div>
         <div class="chips">
           <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">CNNs</span><span class="chip">Vision Transformers</span>
           <span class="chip">Domain Adaptation</span><span class="chip">Semi-Supervised</span><span class="chip">VLMs</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="ttl"><span class="swatch" style="background:var(--seg-amber)"></span><h3>Edge Deployment</h3></div>
+        <div class="ttl"><span class="swatch swatch-amber"></span><h3>Edge Deployment</h3></div>
         <div class="chips">
           <span class="chip">Jetson Xavier/Orin</span><span class="chip">TensorRT</span><span class="chip">ONNX</span>
           <span class="chip">INT8 Quantization</span><span class="chip">Network Pruning</span><span class="chip">ROS2</span><span class="chip">C++</span><span class="chip">Python</span>
         </div>
       </div>
       <div class="skill-card wide">
-        <div class="ttl"><span class="swatch" style="background:var(--seg-lime)"></span><h3>Data, Evaluation &amp; MLOps</h3></div>
+        <div class="ttl"><span class="swatch swatch-lime"></span><h3>Data, Evaluation &amp; MLOps</h3></div>
         <div class="chips">
           <span class="chip">Dataset Curation</span><span class="chip">Annotation Pipelines</span><span class="chip">Pseudo-Labeling</span>
           <span class="chip">Failure-Mode Analysis</span><span class="chip">Corner-Case Mining</span><span class="chip">Benchmarking</span>
@@ -619,8 +365,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
     </div>
 
     <div class="awards">
-      <div class="award"><i class="fa fa-trophy"></i><div><b>Erasmus Mundus Full Scholarship</b><span>€49,000 — competitive EU award for top international students in image processing &amp; computer vision.</span></div></div>
-      <div class="award"><i class="fa fa-trophy"></i><div><b>Robot Soccer Cup — Winner</b><span>1st place, National ICT Expo 2017, Ethiopia.</span></div></div>
+      <div class="award"><i class="fa fa-trophy" aria-hidden="true"></i><div><b>Erasmus Mundus Full Scholarship</b><span>€49,000 — competitive EU award for top international students in image processing &amp; computer vision.</span></div></div>
+      <div class="award"><i class="fa fa-trophy" aria-hidden="true"></i><div><b>Robot Soccer Cup — Winner</b><span>1st place, National ICT Expo 2017, Ethiopia.</span></div></div>
     </div>
   </div>
 </section>
@@ -667,23 +413,23 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
     <div class="section-head">
       <span class="eyebrow">07 — Contact</span>
       <h2>Let&rsquo;s talk perception</h2>
-      <p>Open to roles and collaborations in autonomous-driving perception and applied computer vision.</p>
+      <p>For roles and collaborations in perception and computer vision, send me a message here or connect on LinkedIn.</p>
     </div>
     <div class="contact-grid">
       <div class="comms">
         <div class="comms-head">comms_channel.open</div>
-        <div class="comms-row"><i class="fa fa-map-marker"></i><div><div class="k">Location</div><div class="vv">Ottawa, Ontario, Canada</div></div></div>
-        <div class="comms-row"><i class="fa fa-phone"></i><div><div class="k">Phone</div><div class="vv">+1 343-988-8034</div></div></div>
-        <div class="comms-row"><i class="fab fa-linkedin"></i><div><div class="k">LinkedIn</div><div class="vv"><a href="https://www.linkedin.com/in/awet-haileslassie-gebrehiwot-1a2b3c/?" target="_blank" rel="noopener">/awet-haileslassie-gebrehiwot</a></div></div></div>
-        <div class="comms-row"><i class="fab fa-github"></i><div><div class="k">GitHub</div><div class="vv"><a href="https://github.com/gebawe" target="_blank" rel="noopener">/gebawe</a></div></div></div>
-        <div class="comms-row"><i class="fa fa-graduation-cap"></i><div><div class="k">Google Scholar</div><div class="vv"><a href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener">/citations</a></div></div></div>
+        <div class="comms-row"><i class="fa fa-map-marker" aria-hidden="true"></i><div><div class="k">Location</div><div class="vv">Ottawa, Ontario, Canada</div></div></div>
+        <div class="comms-row"><i class="fa fa-linkedin" aria-hidden="true"></i><div><div class="k">LinkedIn</div><div class="vv"><a href="https://www.linkedin.com/in/awet-haileslassie-gebrehiwot-1a2b3c/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></div></div>
+        <div class="comms-row"><i class="fa fa-github" aria-hidden="true"></i><div><div class="k">GitHub</div><div class="vv"><a href="https://github.com/gebawe" target="_blank" rel="noopener noreferrer">/gebawe</a></div></div></div>
+        <div class="comms-row"><i class="fa fa-graduation-cap" aria-hidden="true"></i><div><div class="k">Google Scholar</div><div class="vv"><a href="https://scholar.google.ca/citations?user=TG9V6UwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">/citations</a></div></div></div>
       </div>
-      <form action="https://formspree.io/f/xgobbyrb" method="POST">
-        <div class="fld"><label for="n">Name</label><input id="n" type="text" name="name" placeholder="Your name" required></div>
-        <div class="fld"><label for="e">Email</label><input id="e" type="email" name="email" placeholder="you@domain.com" required></div>
+      <form class="contact-form" action="https://formspree.io/f/xgobbyrb" method="POST" aria-describedby="form-privacy">
+        <div class="fld"><label for="n">Name</label><input id="n" type="text" name="name" placeholder="Your name" autocomplete="name" required></div>
+        <div class="fld"><label for="e">Email</label><input id="e" type="email" name="email" placeholder="you@domain.com" autocomplete="email" required></div>
         <div class="fld"><label for="m">Message</label><textarea id="m" name="message" placeholder="What would you like to build?" required></textarea></div>
-        <input type="text" name="_gotcha" style="display:none">
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fa fa-paper-plane"></i> Send message</button>
+        <input type="text" name="_gotcha" autocomplete="off" tabindex="-1" hidden>
+        <p id="form-privacy" class="form-privacy">Formspree processes your name, email, and message so I can reply. Please leave out sensitive information. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree privacy policy</a>.</p>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane" aria-hidden="true"></i> Send message</button>
       </form>
     </div>
   </div>
@@ -693,130 +439,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--faint)}
   <div class="wrap foot-inner">
     <span>© <span id="yr"></span> Awet Gebrehiwot</span>
     <span>Built in Ottawa · perception_stack v2</span>
-    <span><a href="https://github.com/gebawe" target="_blank" rel="noopener">github.com/gebawe</a></span>
+    <span><a href="https://github.com/gebawe" target="_blank" rel="noopener noreferrer">github.com/gebawe</a></span>
   </div>
 </footer>
 
-<script src="https://kit.fontawesome.com/57afb07753.js" crossorigin="anonymous"></script>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-
-/* nav scrolled state */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
-
-/* mobile menu */
-const menu=document.getElementById('menu'),tog=document.getElementById('navToggle');
-tog.addEventListener('click',()=>menu.classList.toggle('open'));
-menu.addEventListener('click',e=>{if(e.target.tagName==='A')menu.classList.remove('open')});
-
-/* scroll-spy */
-const navlinks=[...document.querySelectorAll('.nav-links a')];
-const sections=navlinks.map(a=>document.querySelector(a.getAttribute('href')));
-const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
-  const id='#'+en.target.id;navlinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
-}})},{rootMargin:'-45% 0px -50% 0px'});
-sections.forEach(s=>s&&spy.observe(s));
-
-/* reveal on scroll */
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(!reduce){
-  const ro=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
-}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
-
-/* portfolio filter */
-const grid=document.getElementById('grid');
-document.getElementById('filters').addEventListener('click',e=>{
-  const b=e.target.closest('.filter');if(!b)return;
-  document.querySelectorAll('.filter').forEach(f=>f.classList.remove('active'));
-  b.classList.add('active');const f=b.dataset.f;
-  grid.querySelectorAll('.card').forEach(c=>{
-    c.style.display=(f==='all'||c.dataset.cat.includes(f))?'':'none';
-  });
-});
-
-/* click-to-load video (keeps initial page light) */
-grid.addEventListener('click',e=>{
-  const m=e.target.closest('.media[data-video]');if(!m||m.dataset.loaded)return;
-  m.dataset.loaded=1;
-  const v=document.createElement('video');
-  v.src=m.dataset.video;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
-  m.querySelectorAll('.playbtn,.det').forEach(x=>x.remove());
-  m.appendChild(v);
-});
-/* render images that aren't videos */
-grid.querySelectorAll('.media[data-img]').forEach(m=>{
-  const img=document.createElement('img');img.src=m.dataset.img;img.alt='';m.prepend(img);
-});
-
-/* ---------- LiDAR / BEV sweep hero ---------- */
-(function(){
-  const cv=document.getElementById('lidar'),ctx=cv.getContext('2d');
-  let W,H,cx,cy,pts=[],raf,ang=0,DPR=Math.min(devicePixelRatio||1,2);
-  const C={cyan:'#3DD4C8',blue:'#5AA9FF',mag:'#C961DE',lime:'#9BE564',amber:'#FFC857'};
-  const palette=[C.cyan,C.cyan,C.cyan,C.blue,C.lime,C.amber,C.mag];
-  function size(){
-    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    cx=W*0.66;cy=H*0.5;seed();
-  }
-  function seed(){
-    pts=[];const n=Math.min(220,Math.round(W*H/7000));
-    const R=Math.max(W,H)*0.62;
-    for(let i=0;i<n;i++){
-      const a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),.7)*R;
-      pts.push({a,r,c:palette[(Math.random()*palette.length)|0],b:0});
-    }
-  }
-  function ring(r){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(38,53,74,.55)';ctx.lineWidth=1;ctx.stroke();}
-  function grid(){
-    ctx.strokeStyle='rgba(30,42,58,.45)';ctx.lineWidth=1;const s=46;
-    for(let x=(cx%s);x<W;x+=s){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(let y=(cy%s);y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-  }
-  function ego(){
-    ctx.save();ctx.translate(cx,cy);
-    ctx.fillStyle=C.cyan;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.fill();
-    ctx.shadowColor=C.cyan;ctx.shadowBlur=14;ctx.fill();ctx.restore();
-  }
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    grid();
-    const maxR=Math.max(W,H)*0.6;
-    for(let i=1;i<=5;i++)ring(maxR*i/5);
-    // sweep wedge
-    const span=0.42;
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);
-    const grd=ctx.createLinearGradient(0,0,maxR,0);
-    grd.addColorStop(0,'rgba(61,212,200,.18)');grd.addColorStop(1,'rgba(61,212,200,0)');
-    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,maxR,-span,0);ctx.closePath();ctx.fillStyle=grd;ctx.fill();
-    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(maxR*Math.cos(0),maxR*Math.sin(0));
-    ctx.strokeStyle='rgba(61,212,200,.5)';ctx.lineWidth=1.5;ctx.stroke();
-    ctx.restore();
-    // points
-    for(const p of pts){
-      let d=(ang-p.a)%(Math.PI*2);if(d<0)d+=Math.PI*2;
-      if(d<0.18)p.b=1;else p.b*=0.985;
-      const x=cx+Math.cos(p.a)*p.r,y=cy+Math.sin(p.a)*p.r;
-      const al=0.1+p.b*0.85;
-      ctx.beginPath();ctx.arc(x,y,p.b>0.5?2.4:1.5,0,Math.PI*2);
-      ctx.fillStyle=p.c;ctx.globalAlpha=al;ctx.fill();ctx.globalAlpha=1;
-    }
-    ego();
-    ang+=0.0065;if(ang>Math.PI*2)ang-=Math.PI*2;
-    raf=requestAnimationFrame(frame);
-  }
-  function staticFrame(){
-    ctx.clearRect(0,0,W,H);grid();const maxR=Math.max(W,H)*0.6;
-    for(let i=1;i<=5;i++)ring(maxR*i/5);
-    for(const p of pts){const x=cx+Math.cos(p.a)*p.r,y=cy+Math.sin(p.a)*p.r;
-      ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fillStyle=p.c;ctx.globalAlpha=.4;ctx.fill();ctx.globalAlpha=1;}
-    ego();
-  }
-  size();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();reduce?staticFrame():frame();});
-  reduce?staticFrame():frame();
-})();
-</script>
+<script src="javascripts/site.js"></script>
 </body>
 </html>
